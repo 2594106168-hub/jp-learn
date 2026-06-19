@@ -246,10 +246,15 @@ loadGrammar();
 (function(){const d=DAILIES[new Date().getDate()%DAILIES.length];document.getElementById('daily-box').innerHTML=`<div class="jp-line">${d.jp}</div><div class="read-line">${d.read}</div><div class="cn-line">📖 ${d.cn}</div>`})();
 
 // ============ AI ============
+const DSK='sk-b7c87f6d0d9e4cb7957a13260541cdbf';
 async function callDS(sys,usr,rid,bid){
   const r=document.getElementById(rid);const b=document.getElementById(bid);
+  const local=location.hostname==='localhost'||location.hostname==='127.0.0.1';
+  const url=local?'/api/deepseek':'https://api.deepseek.com/v1/chat/completions';
+  const headers=local?{'Content-Type':'application/json'}:{'Content-Type':'application/json','Authorization':'Bearer '+DSK};
+  const body=local?JSON.stringify({messages:[{role:'system',content:sys},{role:'user',content:usr}]}):JSON.stringify({model:'deepseek-chat',messages:[{role:'system',content:sys},{role:'user',content:usr}],max_tokens:800});
   b.disabled=true;b.textContent='⏳...';r.innerHTML='';
-  try{const res=await fetch('/api/deepseek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:sys},{role:'user',content:usr}]})});if(!res.ok)throw new Error('API错误 '+res.status);const d=await res.json();if(d.error)throw new Error(d.error);r.innerHTML=d.choices[0].message.content.replace(/\n/g,'<br>')}catch(e){r.innerHTML=`❌ ${e.message}`}finally{b.disabled=false;b.textContent=bid==='ai-btn'?'🔍 分析':'✍️ 批改'}
+  try{const res=await fetch(url,{method:'POST',headers,body});if(!res.ok)throw new Error('API错误 '+res.status);const d=await res.json();if(d.error)throw new Error(d.error);r.innerHTML=d.choices[0].message.content.replace(/\n/g,'<br>')}catch(e){r.innerHTML=`❌ ${e.message}`}finally{b.disabled=false;b.textContent=bid==='ai-btn'?'🔍 分析':'✍️ 批改'}
 }
 async function analyzeSentence(){const t=document.getElementById('ai-input').value.trim();if(!t){toast('请输入日语句子');return};await callDS('你是日语老师。用中文分析句子：1)整句意思 2)每个单词词性 3)语法结构。300字内。','分析: '+t,'ai-result','ai-btn')}
 async function correctSakubun(){if(localStorage.getItem('jp_unlocked')!=='true'){showPayModal();return}const t=document.getElementById('sakubun-input').value.trim();if(!t){toast('请输入作文');return};await callDS('你是日语老师。批改作文：1)语法错误改正 2)用词建议 3)1-10评分 4)总结。中文回复。','批改: '+t,'sakubun-result','sakubun-btn')}
