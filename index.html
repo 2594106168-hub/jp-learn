@@ -73,8 +73,7 @@ footer{border-top:1px solid var(--gray2);text-align:center;padding:30px;color:va
 <ul class="nav-links">
 <li><a href="flashcard.html" style="color:#fff;font-weight:700">🔥 背诵</a></li><li><a href="#kana">五十音</a></li><li><a href="#vocab">词汇</a></li>
 <li><a href="#grammar">语法</a></li><li><a href="#exam">真题</a></li><li><a href="#wordbook">单词本</a></li>
-<li><a href="#wrongbook">错题本</a></li><li><a href="#ai">AI分析</a></li><li><a href="#sakubun">AI批改</a></li>
-</ul>
+<li><a href="#wrongbook">错题本</a></li></ul>
 <button class="nav-cta" onclick="showPayModal()">🔑 ¥5 解锁</button>
 </div></nav>
 
@@ -137,11 +136,7 @@ footer{border-top:1px solid var(--gray2);text-align:center;padding:30px;color:va
 <div class="toolbar" style="justify-content:center"><button class="btn btn-out btn-sm" onclick="retryWrong()">🔄 复习错题</button><button class="btn btn-out btn-sm" onclick="clearWrongBook()">🗑 清空</button></div>
 <div id="wrongbook-list"></div><div class="pager" id="wb-wrong-pager"></div><div class="empty-state" id="wb-wrong-empty">还没有错题。去做真题模拟吧！</div></div></section>
 
-<!-- AI -->
-<section id="ai" style="background:var(--gray1)"><div class="sec-inner"><div class="sec-title">🤖 AI <span>句子分析</span></div><div class="sec-sub">输入日语 → 语法拆解+逐词解释+翻译</div><div class="ai-box"><textarea id="ai-input" placeholder="私は日本語を勉強しています"></textarea><div class="ai-bar"><button class="btn btn-red" onclick="analyzeSentence()" id="ai-btn">🔍 分析</button><span style="font-size:12px;color:var(--gray3)">需填 DeepSeek Key</span></div><div class="ai-result" id="ai-result">分析结果...</div></div></div></section>
-<section id="sakubun"><div class="sec-inner"><div class="sec-title">✍️ AI <span>写作批改</span></div><div class="sec-sub">日语作文 → 语法纠错+评分+建议 · ¥5解锁</div><div class="ai-box"><textarea id="sakubun-input" placeholder="昨日、友達と映画を見ました。"></textarea><div class="ai-bar"><button class="btn btn-red" onclick="correctSakubun()" id="sakubun-btn">✍️ 批改</button></div><div class="ai-result" id="sakubun-result">批改结果...</div></div></div></section>
-
-<div class="modal" id="pay-modal"><div class="modal-inner"><h3>🔑 ¥5 解锁全部</h3><p>真题模拟 · AI批改 · PDF下载 · AI分析</p><a href="https://mbd.pub" class="btn btn-gold" target="_blank" id="payment-link">去面包多付款</a><p style="font-size:12px;color:var(--gray3);margin:12px 0">付完款后自动获得激活码</p><input type="text" id="activate-code" placeholder="激活码" maxlength="16"><button class="btn btn-red" onclick="activateCode()" style="width:100%">🔓 激活</button></div></div>
+<div class="modal" id="pay-modal"><div class="modal-inner"><h3>🔑 ¥5 解锁全部</h3><p>真题模拟 · PDF下载 · 错题记录</p><a href="https://mbd.pub" class="btn btn-gold" target="_blank" id="payment-link">去面包多付款</a><p style="font-size:12px;color:var(--gray3);margin:12px 0">付完款后自动获得激活码</p><input type="text" id="activate-code" placeholder="激活码" maxlength="16"><button class="btn btn-red" onclick="activateCode()" style="width:100%">🔓 激活</button></div></div>
 <div class="toast" id="toast"></div>
 <footer><p>🎌 にほんごラボ · 11,730词 · 120+语法 · 100道真题 · <a href="#" onclick="showPayModal();return false">¥5解锁</a></p></footer>
 
@@ -244,20 +239,6 @@ loadGrammar();
 
 // ============ DAILY ============
 (function(){const d=DAILIES[new Date().getDate()%DAILIES.length];document.getElementById('daily-box').innerHTML=`<div class="jp-line">${d.jp}</div><div class="read-line">${d.read}</div><div class="cn-line">📖 ${d.cn}</div>`})();
-
-// ============ AI ============
-const DSK='sk-b7c87f6d0d9e4cb7957a13260541cdbf';
-async function callDS(sys,usr,rid,bid){
-  const r=document.getElementById(rid);const b=document.getElementById(bid);
-  const local=location.hostname==='localhost'||location.hostname==='127.0.0.1';
-  const url=local?'/api/deepseek':'https://api.deepseek.com/v1/chat/completions';
-  const headers=local?{'Content-Type':'application/json'}:{'Content-Type':'application/json','Authorization':'Bearer '+DSK};
-  const body=local?JSON.stringify({messages:[{role:'system',content:sys},{role:'user',content:usr}]}):JSON.stringify({model:'deepseek-chat',messages:[{role:'system',content:sys},{role:'user',content:usr}],max_tokens:800});
-  b.disabled=true;b.textContent='⏳...';r.innerHTML='';
-  try{const res=await fetch(url,{method:'POST',headers,body});if(!res.ok)throw new Error('API错误 '+res.status);const d=await res.json();if(d.error)throw new Error(d.error);r.innerHTML=d.choices[0].message.content.replace(/\n/g,'<br>')}catch(e){r.innerHTML=`❌ ${e.message}`}finally{b.disabled=false;b.textContent=bid==='ai-btn'?'🔍 分析':'✍️ 批改'}
-}
-async function analyzeSentence(){const t=document.getElementById('ai-input').value.trim();if(!t){toast('请输入日语句子');return};await callDS('你是日语老师。用中文分析句子：1)整句意思 2)每个单词词性 3)语法结构。300字内。','分析: '+t,'ai-result','ai-btn')}
-async function correctSakubun(){if(localStorage.getItem('jp_unlocked')!=='true'){showPayModal();return}const t=document.getElementById('sakubun-input').value.trim();if(!t){toast('请输入作文');return};await callDS('你是日语老师。批改作文：1)语法错误改正 2)用词建议 3)1-10评分 4)总结。中文回复。','批改: '+t,'sakubun-result','sakubun-btn')}
 
 // ============ PAYWALL ============
 function showPayModal(){document.getElementById('pay-modal').classList.add('show')}
