@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>にほんごラボ — 日语学习 | 背诵·真题·单词本</title>
+<meta name="description" content="免费学日语 — 五十音、JLPT N5-N1词汇、智能背诵、真题模拟、AI分析。">
+<style>:root{--red:#e60012;--red2:#ff4757;--ink:#1a1a2e;--paper:#fffef8;--gray1:#f5f5f0;--gray2:#e8e5df;--gray3:#999;--gold:#b8860b;--green:#16a34a;--radius:10px;--font-jp:"Hiragino Mincho Pro","Yu Mincho","Noto Serif JP",serif;--font-zh:"PingFang SC","Microsoft YaHei",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font-family:var(--font-zh);background:var(--paper);color:var(--ink);line-height:1.7;font-size:16px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;background:var(--ink);color:#fff;display:flex;align-items:center;border-bottom:3px solid var(--red)}
+.nav-inner{max-width:1200px;margin:0 auto;width:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav-logo{font-size:18px;font-weight:900;color:#fff;text-decoration:none;white-space:nowrap}.nav-logo::before{content:'🎌 '}
+.nav-links{display:flex;gap:2px;list-style:none;flex-wrap:wrap}.nav-links a{color:#ccc;text-decoration:none;font-size:12px;padding:6px 10px;border-radius:16px;font-weight:500;white-space:nowrap}.nav-links a:hover,.nav-links a.active{background:var(--red);color:#fff}
+.nav-cta{background:var(--gold);color:#fff;border:none;padding:7px 16px;border-radius:16px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.nav-cta:hover{filter:brightness(1.2)}
+section{padding:50px 24px}.sec-inner{max-width:1100px;margin:0 auto}
+.sec-title{font-size:26px;font-weight:900;text-align:center;margin-bottom:8px}.sec-title span{color:var(--red)}
+.sec-sub{text-align:center;color:var(--gray3);font-size:14px;margin-bottom:28px}
+.tabs-row{display:flex;gap:8px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:8px 20px;border-radius:20px;border:2px solid #ccc;background:#fff;cursor:pointer;font-weight:700;font-size:13px;transition:.2s}.tab:hover,.tab.active{border-color:var(--red);color:var(--red)}.tab.active{background:var(--red);color:#fff;border-color:var(--red)}
+.kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:700px;margin:0 auto}
+.kana-cell{aspect-ratio:1;background:#fff;border:2px solid var(--gray2);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.2s;user-select:none}.kana-cell:hover{border-color:var(--red);transform:translateY(-2px)}.kana-cell .jp{font-size:24px;font-family:var(--font-jp);font-weight:700}.kana-cell .rm{font-size:10px;color:var(--gray3);margin-top:4px}.kana-cell.empty{background:var(--gray1);cursor:default;border-style:dashed}.kana-cell.empty:hover{transform:none;border-color:var(--gray2)}
+.vocab-table{width:100%;border-collapse:collapse;font-size:13px}.vocab-table th{background:var(--ink);color:#fff;padding:10px;text-align:left;font-weight:600;position:sticky;top:56px;z-index:10}.vocab-table td{padding:8px 10px;border-bottom:1px solid var(--gray2)}.vocab-table tr:hover td{background:rgba(230,0,18,.04)}.vocab-table .jp{font-family:var(--font-jp);font-size:15px;color:var(--ink)}.vocab-table .read{color:var(--gray3);font-size:11px}.vocab-table .star{cursor:pointer;font-size:18px;user-select:none}
+.grammar-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.grammar-card{background:#fff;border:1px solid var(--gray2);border-radius:var(--radius);padding:20px;transition:.2s}.grammar-card:hover{border-color:var(--red)}.grammar-card .ptn{font-family:var(--font-jp);font-size:17px;color:var(--red);font-weight:700;margin-bottom:4px}.grammar-card .mean{font-size:14px}.grammar-card .detail{font-size:13px;color:var(--ink);margin:8px 0;line-height:1.7;padding:10px 14px;background:var(--gray1);border-radius:8px}.grammar-card .ex{font-size:13px;color:var(--gray3);margin-top:6px;font-family:var(--font-jp);display:flex;align-items:center;gap:6px}.grammar-card .ex .ex-text{flex:1}.grammar-card .g-speak{width:28px;height:28px;border-radius:50%;border:2px solid var(--gray2);background:#fff;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s}.grammar-card .g-speak:hover{border-color:var(--red);background:var(--red);color:#fff}
+.daily-box{background:linear-gradient(135deg,#fff 0%,#fff4f4 100%);border:2px solid var(--red);border-radius:var(--radius);padding:36px;text-align:center;max-width:600px;margin:0 auto}.daily-box .jp-line{font-family:var(--font-jp);font-size:28px;margin-bottom:8px;font-weight:600}.daily-box .read-line{color:var(--gray3);font-size:14px;margin-bottom:8px}.daily-box .cn-line{font-size:16px}
+
+/* Pagination */
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;flex-wrap:wrap}
+.pager button{padding:6px 14px;border-radius:16px;border:2px solid var(--gray2);background:#fff;cursor:pointer;font-size:13px;font-weight:600;transition:.2s}.pager button:hover{border-color:var(--red);color:var(--red)}.pager button:disabled{opacity:.3;cursor:default}.pager span{font-size:13px;color:var(--gray3);padding:0 8px}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* AI */
+.ai-box{max-width:700px;margin:0 auto}.ai-box textarea{width:100%;padding:14px;border:2px solid var(--gray2);border-radius:var(--radius);font-size:16px;font-family:var(--font-jp),var(--font-zh);resize:vertical;min-height:100px}.ai-box textarea:focus{outline:none;border-color:var(--red)}
+.ai-bar{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.btn{padding:10px 24px;border-radius:24px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:.2s}.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}.btn-red:disabled{opacity:.5}.btn-out{background:#fff;color:var(--red);border:2px solid var(--red)}.btn-out:hover{background:var(--red);color:#fff}.btn-gold{background:var(--gold);color:#fff}.btn-sm{padding:6px 16px;font-size:12px}.btn-xs{padding:4px 12px;font-size:11px;border-radius:14px}
+.ai-result{background:#fff;border:1px solid var(--gray2);border-radius:var(--radius);padding:20px;min-height:60px;line-height:2}
+
+/* Exam */
+.exam-container{max-width:800px;margin:0 auto}.exam-timer{text-align:center;font-size:36px;font-weight:900;color:var(--red);margin-bottom:20px;font-family:monospace}.exam-timer.warning{animation:blink .5s infinite}@keyframes blink{50%{opacity:.3}}
+.exam-question{background:#fff;border:2px solid var(--gray2);border-radius:var(--radius);padding:24px;margin-bottom:14px}.exam-question .qn{font-size:12px;color:var(--gray3)}.exam-question .qt{font-size:17px;margin:10px 0;line-height:1.8}.exam-options{display:flex;flex-direction:column;gap:6px}.exam-opt{padding:12px 16px;border:2px solid var(--gray2);border-radius:var(--radius);cursor:pointer;font-size:14px;transition:.2s;background:#fff}.exam-opt:hover{border-color:var(--red)}.exam-opt.selected{border-color:var(--red);background:rgba(230,0,18,.05)}
+.exam-score{text-align:center;padding:40px}.exam-score .big{font-size:72px;font-weight:900}.exam-score .big.pass{color:var(--green)}.exam-score .big.fail{color:var(--red)}
+
+/* Book cards */
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.book-item{background:#fff;border:1px solid var(--gray2);border-radius:var(--radius);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;transition:.2s}.book-item:hover{border-color:var(--red)}.book-item .b-jp{font-family:var(--font-jp);font-size:17px;font-weight:700}.book-item .b-info{font-size:11px;color:var(--gray3)}
+.wrong-item{background:#fff;border:1px solid var(--gray2);border-radius:var(--radius);padding:14px 18px;margin-bottom:8px}.wrong-item .wq{font-weight:600;margin-bottom:4px}.wrong-item .wa{font-size:12px}.wrong-item .wa.x{color:#dc2626}.wrong-item .wa.o{color:var(--green)}
+.empty-state{text-align:center;padding:60px;color:var(--gray3)}
+
+/* Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center}.modal.show{display:flex}.modal-inner{background:#fff;border-radius:var(--radius);padding:36px;max-width:420px;width:90%;text-align:center}.modal-inner h3{font-size:22px;margin-bottom:8px}.modal-inner p{color:var(--gray3);font-size:14px;margin-bottom:20px}.modal-inner input{width:100%;padding:12px;border:2px solid var(--gray2);border-radius:var(--radius);text-align:center;font-size:18px;letter-spacing:4px;font-family:monospace;margin-bottom:16px}.modal-inner input:focus{outline:none;border-color:var(--red)}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 24px;border-radius:24px;font-size:14px;z-index:300;opacity:0;pointer-events:none;transition:opacity .3s}.toast.show{opacity:1}
+/* Hero — 背诵中心 */
+.hero{text-align:center;padding:90px 24px 60px;background:linear-gradient(180deg,var(--ink) 0%,#1a1a2e 60%,var(--paper) 100%);color:#fff}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:900;margin-bottom:8px}.hero h1 span{color:var(--red2)}.hero .tagline{color:#94a3b8;font-size:15px;margin-bottom:32px}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:700px;margin:0 auto 24px}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:20px 16px;transition:.2s}.hero-card:hover{background:rgba(255,255,255,.1)}
+.hero-card .lv{font-size:11px;color:var(--gray3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.hero-card .big-num{font-size:28px;font-weight:900;color:var(--red2)}.hero-card .big-num.done{color:var(--green)}
+.hero-card .sub-num{font-size:13px;color:var(--gray3)}.hero-card .mini-bar{height:4px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:8px;overflow:hidden}.hero-card .mini-fill{height:100%;border-radius:2px;background:var(--red2);transition:.3s}.hero-card .mini-fill.full{background:var(--green)}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.hero-btn{padding:14px 36px;border-radius:28px;font-size:16px;font-weight:700;cursor:pointer;border:none;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.hero-btn-red{background:var(--red);color:#fff}.hero-btn-red:hover{background:var(--red2);transform:translateY(-2px)}
+.hero-btn-out{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3)}.hero-btn-out:hover{border-color:#fff}
+.hero-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:13px}.hero-bar-row .lv-tag{width:36px;font-weight:700;color:var(--red2);text-align:right;flex-shrink:0}.hero-bar-row .bar-wrap{flex:1;height:8px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden}.hero-bar-row .bar-fill{height:100%;background:var(--red2);border-radius:4px;transition:.5s}.hero-bar-row .bar-fill.full{background:var(--green)}.hero-bar-row .num{width:100px;color:#94a3b8;font-size:12px;flex-shrink:0;text-align:left}
+footer{border-top:1px solid var(--gray2);text-align:center;padding:30px;color:var(--gray3);font-size:13px}
+@media(max-width:768px){.nav-links a{font-size:10px;padding:4px 6px}.kana-grid{grid-template-columns:repeat(5,1fr);gap:6px}.kana-cell .jp{font-size:18px}.grammar-list{grid-template-columns:1fr}.fc-word{font-size:32px}}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner">
+<a href="#home" class="nav-logo">にほんごラボ</a>
+<ul class="nav-links">
+<li><a href="flashcard.html" style="color:#fff;font-weight:700">🔥 背诵</a></li><li><a href="#kana">五十音</a></li><li><a href="#vocab">词汇</a></li>
+<li><a href="#grammar">语法</a></li><li><a href="#exam">真题</a></li><li><a href="#wordbook">单词本</a></li>
+<li><a href="#wrongbook">错题本</a></li><li><a href="#ai">AI分析</a></li><li><a href="#sakubun">AI批改</a></li>
+</ul>
+<button class="nav-cta" onclick="showPayModal()">🔑 ¥5 解锁</button>
+</div></nav>
+
+<!-- 背诵 · 主页 Hero -->
+<section class="hero" id="home">
+  <h1>🇯🇵 你的<span>日语</span>学习进度</h1>
+  <p class="tagline">每记住一个单词，就离流利日语更近一步</p>
+  <div class="hero-grid" id="hero-progress"></div>
+  <!-- 分类进度条 -->
+  <div style="max-width:700px;margin:0 auto 16px;padding:0 8px" id="hero-bars">
+    <div style="text-align:center;color:#94a3b8;font-size:12px">⏳ 加载进度中...</div>
+  </div>
+  <div class="hero-actions">
+    <a href="flashcard.html" class="hero-btn hero-btn-red">🔄 开始背诵</a>
+    <a href="#kana" class="hero-btn hero-btn-out">📝 五十音入门</a>
+  </div>
+</section>
+
+<!-- 五十音 -->
+<section id="kana" style="padding-top:80px"><div class="sec-inner">
+<div class="sec-title">📝 <span>五十音</span>图</div><div class="sec-sub">点击假名听发音</div>
+<div class="tabs-row"><button class="tab active" onclick="switchKana('hiragana',this)">平假名</button><button class="tab" onclick="switchKana('katakana',this)">片假名</button></div>
+<div class="kana-grid" id="kana-grid"></div></div></section>
+
+<!-- 词汇 -->
+<section id="vocab"><div class="sec-inner">
+<div class="sec-title">📚 <span>JLPT</span> 词汇表</div><div class="sec-sub">11,730词 · N5→N1 · 分页浏览</div>
+<div class="tabs-row"><button class="tab active" onclick="switchVocab('n5',this)">N5</button><button class="tab" onclick="switchVocab('n4',this)">N4</button><button class="tab" onclick="switchVocab('n3',this)">N3</button><button class="tab" onclick="switchVocab('n2',this)">N2</button><button class="tab" onclick="switchVocab('n1',this)">N1</button></div>
+<div class="toolbar"><span style="font-size:12px;color:var(--gray3)">⭐=收藏到单词本</span><input type="text" id="vocab-search" placeholder="🔍 搜索..." style="padding:8px 14px;border:2px solid var(--gray2);border-radius:20px;font-size:13px;width:200px" oninput="renderVocab(currentVocabLevel,1)"></div>
+<div id="vocab-content"></div><div class="pager" id="vocab-pager"></div></div></section>
+
+<!-- 背诵 -->
+<!-- 语法 -->
+<section id="grammar"><div class="sec-inner">
+<div class="sec-title">🔤 核心<span>语法</span></div><div class="sec-sub">120+条句型 · 详解+发音+例句 · N5→N1</div>
+<div class="tabs-row" id="grammar-tabs"></div>
+<div class="grammar-list" id="grammar-list"></div></div></section>
+
+<!-- 真题 -->
+<section id="exam" style="background:var(--gray1)"><div class="sec-inner">
+<div class="sec-title">📝 JLPT <span>真题模拟</span></div><div class="sec-sub">完整模拟考试 · 计时 · 评分 · 错题自动记录</div>
+<div id="exam-select" class="exam-container" style="text-align:center"><p style="margin-bottom:16px;font-size:16px">选择级别，开始考试：</p>
+<div class="tabs-row"><button class="tab" onclick="startExam('n5')">N5 · 20题</button><button class="tab" onclick="startExam('n4')">N4 · 20题</button><button class="tab" onclick="startExam('n3')">N3 · 20题</button><button class="tab" onclick="startExam('n2')">N2 · 20题</button><button class="tab" onclick="startExam('n1')">N1 · 20题</button></div>
+<p style="margin-top:16px;font-size:12px;color:var(--gray3)">⏱ 限时20分钟 · ¥5解锁</p></div>
+<div id="exam-active" style="display:none" class="exam-container"><div class="exam-timer" id="exam-timer">20:00</div><div id="exam-questions"></div><div style="text-align:center;margin:20px 0"><button class="btn btn-red" onclick="submitExam()">📝 交卷</button></div></div>
+<div id="exam-result" style="display:none"></div></div></section>
+
+<!-- 每日一句 -->
+<section id="daily"><div class="sec-inner"><div class="sec-title">🌅 <span>每日一句</span></div><div class="daily-box" id="daily-box"></div></div></section>
+
+<!-- 单词本 -->
+<section id="wordbook" style="background:var(--gray1)"><div class="sec-inner">
+<div class="sec-title">⭐ <span>单词本</span></div><div class="sec-sub">收藏的单词 · 共 <b id="wb-count">0</b> 个</div>
+<div class="toolbar" style="justify-content:center"><button class="btn btn-out btn-sm" onclick="exportWordBook()">📤 导出CSV</button><button class="btn btn-out btn-sm" onclick="clearWordBook()">🗑 清空</button></div>
+<div id="wordbook-list"></div><div class="pager" id="wb-pager"></div><div class="empty-state" id="wb-empty">还没有收藏单词。在词汇表里点 ⭐ 即可收藏。</div></div></section>
+
+<!-- 错题本 -->
+<section id="wrongbook"><div class="sec-inner">
+<div class="sec-title">❌ <span>错题本</span></div><div class="sec-sub">共 <b id="wb-wrong-count">0</b> 题 · 分页查看</div>
+<div class="toolbar" style="justify-content:center"><button class="btn btn-out btn-sm" onclick="retryWrong()">🔄 复习错题</button><button class="btn btn-out btn-sm" onclick="clearWrongBook()">🗑 清空</button></div>
+<div id="wrongbook-list"></div><div class="pager" id="wb-wrong-pager"></div><div class="empty-state" id="wb-wrong-empty">还没有错题。去做真题模拟吧！</div></div></section>
+
+<!-- AI -->
+<section id="ai" style="background:var(--gray1)"><div class="sec-inner"><div class="sec-title">🤖 AI <span>句子分析</span></div><div class="sec-sub">输入日语 → 语法拆解+逐词解释+翻译</div><div class="ai-box"><textarea id="ai-input" placeholder="私は日本語を勉強しています"></textarea><div class="ai-bar"><button class="btn btn-red" onclick="analyzeSentence()" id="ai-btn">🔍 分析</button><span style="font-size:12px;color:var(--gray3)">需填 DeepSeek Key</span></div><div class="ai-result" id="ai-result">分析结果...</div></div></div></section>
+<section id="sakubun"><div class="sec-inner"><div class="sec-title">✍️ AI <span>写作批改</span></div><div class="sec-sub">日语作文 → 语法纠错+评分+建议 · ¥5解锁</div><div class="ai-box"><textarea id="sakubun-input" placeholder="昨日、友達と映画を見ました。"></textarea><div class="ai-bar"><button class="btn btn-red" onclick="correctSakubun()" id="sakubun-btn">✍️ 批改</button></div><div class="ai-result" id="sakubun-result">批改结果...</div></div></div></section>
+
+<div class="modal" id="pay-modal"><div class="modal-inner"><h3>🔑 ¥5 解锁全部</h3><p>真题模拟 · AI批改 · PDF下载 · AI分析</p><a href="https://mbd.pub" class="btn btn-gold" target="_blank" id="payment-link">去面包多付款</a><p style="font-size:12px;color:var(--gray3);margin:12px 0">付完款后自动获得激活码</p><input type="text" id="activate-code" placeholder="激活码" maxlength="16"><button class="btn btn-red" onclick="activateCode()" style="width:100%">🔓 激活</button></div></div>
+<div class="toast" id="toast"></div>
+<footer><p>🎌 にほんごラボ · 11,730词 · 120+语法 · 100道真题 · <a href="#" onclick="showPayModal();return false">¥5解锁</a></p></footer>
+
+<script>
+// ============ DATA ============
+const HIRAGANA=[['あ','い','う','え','お'],['か','き','く','け','こ'],['さ','し','す','せ','そ'],['た','ち','つ','て','と'],['な','に','ぬ','ね','の'],['は','ひ','ふ','へ','ほ'],['ま','み','む','め','も'],['や','','ゆ','','よ'],['ら','り','る','れ','ろ'],['わ','','を','','ん']];
+const HIRAGANA_ROM=[['a','i','u','e','o'],['ka','ki','ku','ke','ko'],['sa','shi','su','se','so'],['ta','chi','tsu','te','to'],['na','ni','nu','ne','no'],['ha','hi','fu','he','ho'],['ma','mi','mu','me','mo'],['ya','','yu','','yo'],['ra','ri','ru','re','ro'],['wa','','wo','','n']];
+const KATAKANA=[['ア','イ','ウ','エ','オ'],['カ','キ','ク','ケ','コ'],['サ','シ','ス','セ','ソ'],['タ','チ','ツ','テ','ト'],['ナ','ニ','ヌ','ネ','ノ'],['ハ','ヒ','フ','ヘ','ホ'],['マ','ミ','ム','メ','モ'],['ヤ','','ユ','','ヨ'],['ラ','リ','ル','レ','ロ'],['ワ','','ヲ','','ン']];
+
+const GRAMMAR=[{lv:'N5',ptn:'〜は〜です',mean:'…是…',ex:'私は学生です。'},{lv:'N5',ptn:'〜は〜ではありません',mean:'…不是…',ex:'日本人ではありません。'},{lv:'N5',ptn:'〜がいる/ある',mean:'有…',ex:'本があります。猫がいます。'},{lv:'N5',ptn:'〜に〜がある/いる',mean:'在…有…',ex:'机の上に本がある。'},{lv:'N5',ptn:'〜を〜(他動詞)',mean:'动作的对象',ex:'本を読む。'},{lv:'N5',ptn:'〜で(手段/場所)',mean:'用…/在…(做)',ex:'箸で食べる。学校で勉強する。'},{lv:'N5',ptn:'〜に(方向/時間)',mean:'去…/在…(时间)',ex:'学校に行く。8時に起きる。'},{lv:'N5',ptn:'〜へ(方向)',mean:'去…(方向)',ex:'日本へ行く。'},{lv:'N5',ptn:'〜から／〜まで',mean:'从…/到…',ex:'家から駅まで歩く。'},{lv:'N5',ptn:'〜と(并列/共同)',mean:'和…一起',ex:'友達と遊ぶ。'},{lv:'N5',ptn:'〜も(也)',mean:'…也',ex:'私も行く。'},{lv:'N5',ptn:'〜たい(希望)',mean:'想做…',ex:'日本に行きたい。'},{lv:'N5',ptn:'〜たくない',mean:'不想做…',ex:'行きたくない。'},{lv:'N5',ptn:'〜てください',mean:'请…',ex:'教えてください。'},{lv:'N5',ptn:'〜ている(進行/状態)',mean:'正在…/…状态',ex:'勉強している。結婚している。'},{lv:'N5',ptn:'〜ましょう／〜ませんか',mean:'…吧/不…吗',ex:'行きましょう。食べませんか。'},{lv:'N5',ptn:'〜た(過去)',mean:'…了',ex:'昨日映画を見た。'},{lv:'N5',ptn:'〜ない(否定)',mean:'不…/没…',ex:'食べない。'},{lv:'N5',ptn:'〜ことができる',mean:'能…',ex:'日本語を話すことができる。'},{lv:'N5',ptn:'〜前(まえ)に',mean:'…之前',ex:'寝る前に歯を磨く。'},{lv:'N5',ptn:'〜後(あと)で',mean:'…之后',ex:'仕事の後で飲みに行く。'},{lv:'N5',ptn:'〜くなる／〜になる',mean:'变…',ex:'大きくなる。先生になる。'},{lv:'N5',ptn:'〜ほうがいい',mean:'最好…',ex:'早く寝たほうがいい。'},{lv:'N5',ptn:'〜でしょう',mean:'…吧(推测)',ex:'明日は晴れるでしょう。'},{lv:'N4',ptn:'〜てもいい',mean:'可以…',ex:'写真を撮ってもいいですか。'},{lv:'N4',ptn:'〜てはいけない',mean:'不可以…',ex:'吸ってはいけない。'},{lv:'N4',ptn:'〜たことがある',mean:'做过…',ex:'富士山に登ったことがある。'},{lv:'N4',ptn:'〜たり〜たりする',mean:'又…又…',ex:'歌ったり踊ったり。'},{lv:'N4',ptn:'〜と思う',mean:'觉得…',ex:'明日は雨だと思う。'},{lv:'N4',ptn:'〜と言う',mean:'说…/叫…',ex:'彼は来ないと言った。'},{lv:'N4',ptn:'〜かもしれない',mean:'也许…',ex:'雨が降るかもしれない。'},{lv:'N4',ptn:'〜から(原因)',mean:'因为…所以…',ex:'疲れたから、休む。'},{lv:'N4',ptn:'〜ので(丁寧な原因)',mean:'因为…(礼貌)',ex:'用事があるので先に帰ります。'},{lv:'N4',ptn:'〜ために(目的)',mean:'为了…',ex:'日本に行くためにお金を貯める。'},{lv:'N4',ptn:'〜ように(目的/比喻)',mean:'为了…/像…那样',ex:'忘れないようにメモした。'},{lv:'N4',ptn:'〜つもり',mean:'打算…',ex:'来年日本に行くつもりだ。'},{lv:'N4',ptn:'〜ことにする',mean:'决定…(主观)',ex:'毎日運動することにした。'},{lv:'N4',ptn:'〜ことになる',mean:'决定…(客观)',ex:'転勤することになった。'},{lv:'N4',ptn:'〜(ら)れる(受身)',mean:'被…/敬语',ex:'先生に褒められた。'},{lv:'N4',ptn:'〜(さ)せる(使役)',mean:'让…',ex:'母は私に勉強させる。'},{lv:'N4',ptn:'〜ながら',mean:'一边…一边…',ex:'音楽を聞きながら勉強。'},{lv:'N4',ptn:'〜てしまう',mean:'…完/…了(遗憾)',ex:'忘れてしまった。'},{lv:'N4',ptn:'〜し(并列原因)',mean:'又…又…/而且',ex:'安いし美味しいし。'},{lv:'N4',ptn:'〜てあげる/くれる/もらう',mean:'给/收到(授受)',ex:'友達に教えてあげた。'},{lv:'N4',ptn:'〜ようだ(推量/比喩)',mean:'好像…',ex:'雨が降るようだ。'},{lv:'N4',ptn:'〜ずに',mean:'不…而…',ex:'朝ごはんを食べずに学校に行った。'},{lv:'N3',ptn:'〜ば(条件)',mean:'如果…',ex:'雨が降れば中止だ。'},{lv:'N3',ptn:'〜たら(条件)',mean:'如果…了/…之后',ex:'着いたら電話して。'},{lv:'N3',ptn:'〜なら(条件)',mean:'如果…的话',ex:'安いなら買う。'},{lv:'N3',ptn:'〜ても(逆接)',mean:'即使…也',ex:'雨が降っても行く。'},{lv:'N3',ptn:'〜だけ',mean:'只…',ex:'これだけ食べた。'},{lv:'N3',ptn:'〜しか〜ない',mean:'只…(否定)',ex:'百円しかない。'},{lv:'N3',ptn:'〜ばかり',mean:'光…/净…',ex:'遊んでばかりいる。'},{lv:'N3',ptn:'〜すぎる',mean:'太…/过于…',ex:'食べすぎた。大きすぎる。'},{lv:'N3',ptn:'〜みたいだ',mean:'像…一样',ex:'夢みたいだ。'},{lv:'N3',ptn:'〜らしい(伝聞/推量)',mean:'好像…(传闻)',ex:'彼は来ないらしい。'},{lv:'N3',ptn:'〜はず',mean:'应该…',ex:'彼は来るはずだ。'},{lv:'N3',ptn:'〜わけ',mean:'道理/原因',ex:'だから怒ったわけだ。'},{lv:'N3',ptn:'〜によって',mean:'根据…/由于…',ex:'人によって違う。台風で中止。'},{lv:'N3',ptn:'〜に対して',mean:'对于…',ex:'質問に対して答える。'},{lv:'N3',ptn:'〜について',mean:'关于…',ex:'日本文化について研究する。'},{lv:'N3',ptn:'〜にとって',mean:'对…来说',ex:'私にとって大切だ。'},{lv:'N3',ptn:'〜として',mean:'作为…',ex:'留学生として日本に行く。'},{lv:'N3',ptn:'〜に従って',mean:'按照…/随着…',ex:'マニュアルに従って。'},{lv:'N3',ptn:'〜とともに',mean:'和…一起/随着…',ex:'時代とともに変わる。'},{lv:'N3',ptn:'〜さえ/〜すら',mean:'甚至…',ex:'子供でさえできる。'},{lv:'N3',ptn:'〜こそ',mean:'正是…',ex:'これこそ私が欲しかったもの。'},{lv:'N3',ptn:'〜一方(で)',mean:'一方面…另一方面',ex:'便利な一方で危険もある。'},{lv:'N3',ptn:'〜くせに',mean:'明明…却',ex:'知っているくせに教えてくれない。'},{lv:'N3',ptn:'〜わけがない',mean:'不可能…',ex:'彼がそんなことをするわけがない。'},{lv:'N3',ptn:'〜に違いない',mean:'一定是…',ex:'彼は知っているに違いない。'},{lv:'N2',ptn:'〜に基づいて',mean:'基于…',ex:'データに基づいて判断する。'},{lv:'N2',ptn:'〜を通じて',mean:'通过…',ex:'友人を通じて知り合った。'},{lv:'N2',ptn:'〜において',mean:'在…(正式)',ex:'会議において発表する。'},{lv:'N2',ptn:'〜にわたって',mean:'长达…/涉及…',ex:'3時間にわたって議論した。'},{lv:'N2',ptn:'〜うちに',mean:'在…期间',ex:'若いうちに旅行したい。'},{lv:'N2',ptn:'〜次第',mean:'一旦…就',ex:'分かり次第連絡する。'},{lv:'N2',ptn:'〜に関わらず',mean:'不管…',ex:'天気に関わらず開催する。'},{lv:'N2',ptn:'〜わけではない',mean:'并非…',ex:'全部終わったわけではない。'},{lv:'N2',ptn:'〜とは限らない',mean:'不一定…',ex:'高いものがいいとは限らない。'},{lv:'N2',ptn:'〜に越したことはない',mean:'…最好',ex:'安いに越したことはない。'},{lv:'N2',ptn:'〜ざるを得ない',mean:'不得不…',ex:'認めざるを得ない。'},{lv:'N2',ptn:'〜かねない',mean:'很可能…(坏)',ex:'事故になりかねない。'},{lv:'N2',ptn:'〜かねる',mean:'很难…(委婉拒绝)',ex:'賛成しかねる。'},{lv:'N2',ptn:'〜にかけては',mean:'在…方面',ex:'料理にかけては負けない。'},{lv:'N2',ptn:'〜どころか',mean:'别说…甚至',ex:'独身どころか子供もいる。'},{lv:'N2',ptn:'〜ばかりでなく',mean:'不仅…而且',ex:'日本ばかりでなく海外でも人気。'},{lv:'N2',ptn:'〜はもちろん',mean:'…自不必说',ex:'日本語はもちろん英語も話せる。'},{lv:'N2',ptn:'〜においては',mean:'在…方面(正式)',ex:'技術においては優れている。'},{lv:'N2',ptn:'〜反面',mean:'另一方面(相反)',ex:'便利な反面、危険もある。'},{lv:'N2',ptn:'〜上で',mean:'在…方面/之后',ex:'検討した上でご連絡します。'},{lv:'N2',ptn:'も〜ば〜も',mean:'既…又…',ex:'彼は英語も話せばフランス語も話せる。'},{lv:'N2',ptn:'〜ないことはない',mean:'不是不…(勉强肯定)',ex:'行けないことはないが。'},{lv:'N2',ptn:'〜べき',mean:'应该…',ex:'学生は勉強するべきだ。'},{lv:'N2',ptn:'〜ものだ(感慨・常識)',mean:'本来就…',ex:'人は死ぬものだ。'},{lv:'N2',ptn:'〜ことだ(助言)',mean:'应该…(建议)',ex:'早く寝ることだ。'},{lv:'N2',ptn:'〜まい(否定意志)',mean:'不会…/不打算…',ex:'二度と遅刻するまい。'},{lv:'N1',ptn:'〜を踏まえて',mean:'基于…',ex:'事実を踏まえて判断する。'},{lv:'N1',ptn:'〜を皮切りに',mean:'以…为开端',ex:'東京を皮切りに全国ツアー。'},{lv:'N1',ptn:'〜に至るまで',mean:'甚至…都/遍布',ex:'細かい点に至るまで確認した。'},{lv:'N1',ptn:'〜をもって',mean:'以…(正式)',ex:'本日をもって閉店する。'},{lv:'N1',ptn:'〜べからず',mean:'不可…',ex:'立ち入るべからず。'},{lv:'N1',ptn:'〜まじき',mean:'不该…(责难)',ex:'許すまじき行為だ。'},{lv:'N1',ptn:'〜に堪えない',mean:'不胜…',ex:'感謝に堪えない。'},{lv:'N1',ptn:'〜がてら',mean:'顺便…',ex:'散歩がてら買い物に行く。'},{lv:'N1',ptn:'〜かたわら',mean:'一边…一边…(正式)',ex:'勤務のかたわら小説を書く。'},{lv:'N1',ptn:'〜そばから',mean:'刚一…就…(反复)',ex:'覚えるそばから忘れてしまう。'},{lv:'N1',ptn:'〜に鑑みて',mean:'鉴于…',ex:'状況に鑑みて判断する。'},{lv:'N1',ptn:'〜に即して',mean:'切合…/根据…',ex:'実情に即して対応する。'},{lv:'N1',ptn:'〜に準じて',mean:'以…为准',ex:'前例に準じて処理する。'},{lv:'N1',ptn:'〜をもとに',mean:'以…为基础',ex:'事実をもとに報道する。'},{lv:'N1',ptn:'〜にしたがって',mean:'随着…',ex:'年を取るにしたがって。'},{lv:'N1',ptn:'〜反面(はんめん)',mean:'反面…',ex:'便利な反面危険もある。'},{lv:'N1',ptn:'〜かたがた',mean:'顺便…(郑重)',ex:'ご挨拶かたがた伺いました。'},{lv:'N1',ptn:'〜なしには',mean:'没有…就不能',ex:'先生の助言なしには成功できなかった。'},{lv:'N1',ptn:'〜を禁じ得ない',mean:'不禁…',ex:'同情を禁じ得ない。'},{lv:'N1',ptn:'〜にあって',mean:'在…(特殊状況下)',ex:'非常時にあって冷静だった。'},{lv:'N1',ptn:'〜たる',mean:'作为…(强调资格)',ex:'教師たる者、模範を示すべきだ。'},{lv:'N1',ptn:'〜ごとき/ごとし',mean:'像…一样/…之类的',ex:'彼ごときが勝てるはずがない。'},{lv:'N1',ptn:'〜までもない',mean:'用不着…',ex:'言うまでもないことだ。'},{lv:'N1',ptn:'〜でなくてなんだろう',mean:'不是…又是什么',ex:'これが奇跡でなくてなんだろう。'}];
+
+const DAILIES=[{jp:'継続は力なり',read:'Keizoku wa chikara nari',cn:'坚持就是力量。'},{jp:'一期一会',read:'Ichigo ichie',cn:'珍惜当下。'},{jp:'案ずるより産むが易し',read:'Anzuru yori umu ga yasashi',cn:'想不如做。'},{jp:'急がば回れ',read:'Isogaba maware',cn:'欲速则不达。'},{jp:'塵も積もれば山となる',read:'Chiri mo tsumoreba yama to naru',cn:'积少成多。'},{jp:'千里の道も一歩から',read:'Senri no michi mo ippo kara',cn:'千里之行始于足下。'},{jp:'七転び八起き',read:'Nanakorobi yaoki',cn:'百折不挠。'},{jp:'石の上にも三年',read:'Ishi no ue ni mo sannen',cn:'功到自然成。'},{jp:'花鳥風月',read:'Kachou fuugetsu',cn:'感受自然之美。'},{jp:'不言実行',read:'Fugen jikkou',cn:'少说多做。'}];
+
+const EXAM_DATA={n5:[{q:'「わたし」的意思是？',opts:['我','你','他','她'],ans:0},{q:'选出正确的句子',opts:['私は学生です','私は学生だ','私は学生ます','私は学生ある'],ans:0},{q:'「食べる」的意思是？',opts:['喝','看','听','吃'],ans:3},{q:'「学校」的读音？',opts:['がっこう','がくこう','がつこう','がんこう'],ans:0},{q:'「飲む」的意思是？',opts:['吃','喝','看','说'],ans:1},{q:'"请给我这个"正确说法？',opts:['これをください','これをあげます','これをもらいます','これをします'],ans:0},{q:'「大きい」的反义词？',opts:['安い','小さい','古い','多い'],ans:1},{q:'「友達」的读音？',opts:['かぞく','ともだち','せんせい','がくせい'],ans:1},{q:'「今日」的读音？',opts:['きのう','あした','きょう','まいにち'],ans:2},{q:'"我不是日本人"怎么说？',opts:['日本人です','日本人じゃない','日本人ではありません','日本人だ'],ans:2},{q:'「買う」的否定？',opts:['買います','買いません','買わない','買うない'],ans:2},{q:'「犬」的日语是？',opts:['ねこ','いぬ','さかな','とり'],ans:1},{q:'「聞く」的意思是？',opts:['看','吃','写','听/问'],ans:3},{q:'"车站"日语是？',opts:['学校','病院','駅','店'],ans:2},{q:'「ご飯」的意思是？',opts:['菜','水','饭','肉'],ans:2},{q:'「ある」用于？',opts:['有生命物','无生命物','动作','状态'],ans:1},{q:'「母」是？',opts:['爸爸','妈妈','哥哥','姐姐'],ans:1},{q:'「ありがとう」意思是？',opts:['对不起','谢谢','再见','你好'],ans:1},{q:'「毎日」的意思是？',opts:['今天','明天','每天','昨天'],ans:2},{q:'「行きます」原形？',opts:['行く','行る','行ける','行か'],ans:0}],n4:[{q:'「〜てください」含义？',opts:['想做…','请…','可以…','不能…'],ans:1},{q:'「〜たことがある」表示？',opts:['打算','正在','做过','不想'],ans:2},{q:'「〜てもいい」含义？',opts:['不可以','可以','必须','想做'],ans:1},{q:'「考える」的读音？',opts:['おもう','かんがえる','しる','わかる'],ans:1},{q:'"最好…"的句型？',opts:['〜てはいけない','〜ほうがいい','〜たい','〜ことがある'],ans:1},{q:'「〜てしまう」表示？',opts:['开始','正在','做完/遗憾','想做'],ans:2},{q:'「始める」的意思是？',opts:['结束','开始','继续','完成'],ans:1},{q:'「〜ながら」含义？',opts:['虽然…但是','一边…一边','因为…','之后'],ans:1},{q:'"被老师表扬了"正确？',opts:['先生を褒めた','先生が褒めた','先生に褒められた','先生は褒めさせる'],ans:2},{q:'「不便」的读音？',opts:['ふべん','ぶべん','ふびん','ぶびん'],ans:0},{q:'「〜前に」含义？',opts:['…之后','…之前','…的时候','…之中'],ans:1},{q:'"可以拍照吗"正确？',opts:['写真を撮りますか','写真を取ってもいいですか','写真を撮ってもいいですか','写真を撮ってはいけませんか'],ans:2},{q:'「大変」的意思是？',opts:['很好','很简单','不容易/非常','很可怕'],ans:2},{q:'「残念」的意思是？',opts:['遗憾','高兴','有趣','无聊'],ans:0},{q:'「〜つもり」表示？',opts:['做过…','打算…','正在…','完成了…'],ans:1},{q:'「大切」的读音？',opts:['だいせつ','たいせつ','たいぜつ','だいぜつ'],ans:1},{q:'「心配」的意思是？',opts:['放心','客气','担心','打扰'],ans:2},{q:'「忘れる」的可能形？',opts:['忘れる','忘れられる','忘られ','忘れさせる'],ans:1},{q:'「遊ぶ」的て形？',opts:['遊んで','遊って','遊いて','遊いた'],ans:0},{q:'"因为累了休息"中「から/ので」',opts:['只能用から','只能用ので','两可','都不对'],ans:2}],n3:[{q:'「〜はず」含义？',opts:['可能…','应该…','必须…','想要…'],ans:1},{q:'「〜によって」表示？',opts:['通过…','关于…','根据…/由于…','对于…'],ans:2},{q:'「努力」的读音？',opts:['どりょく','どりく','どうりょく','どうりく'],ans:0},{q:'"关于日本文化研究"正确？',opts:['日本文化について研究する','日本文化に対して研究する','日本文化によって研究する','日本文化を通じて研究する'],ans:0},{q:'「解決」的读音？',opts:['かいけつ','かいけつ','かいげつ','かいげつ'],ans:1},{q:'「成功」的反义词？',opts:['挑戦','失敗','努力','達成'],ans:1},{q:'「〜しか〜ない」含义？',opts:['只有…','除了…还有…','不只是…','因为是…'],ans:0},{q:'"即使下雨也去"正确？',opts:['雨が降れば行く','雨が降ったら行く','雨が降っても行く','雨が降るなら行く'],ans:2},{q:'「翻訳」的读音？',opts:['ほんやく','ほにゃく','はんやく','はんやく'],ans:0},{q:'「発見」的意思是？',opts:['发明','发现','发表','开发'],ans:1},{q:'「成長」的意思是？',opts:['成功','长大','成长','成熟'],ans:2},{q:'"逐渐"的日语是？',opts:['ますます','次第に','もっと','やっと'],ans:1},{q:'「〜ば」条件形规则？',opts:['所有动词用えば','五段变え段+ば','一段去る+れば','不同活用有不同变法'],ans:3},{q:'「あまり〜ない」含义？',opts:['非常…','不太…','完全…','有点…'],ans:1},{q:'"吃惊"是哪個？',opts:['がっかり','びっくり','すっきり','はっきり'],ans:1},{q:'「環境」的读音？',opts:['かんきょう','かんけい','かんけつ','かんきょ'],ans:0},{q:'「連絡」的意思是？',opts:['联系','练习','连续','联合'],ans:0},{q:'「可能性がある」表示？',opts:['一定是','应该是','有…可能','必须是'],ans:2},{q:'「〜ために」可表示？',opts:['原因/目的','对比','并列','接续'],ans:0},{q:'"失望"的日语是？',opts:['がっかり','びっくり','すっきり','さっぱり'],ans:0}],n2:[{q:'「〜に基づいて」含义？',opts:['按照…','基于…','关于…','通过…'],ans:1},{q:'「承知」的读音？',opts:['しょち','しょうち','しょうじ','しょじ'],ans:1},{q:'选出"并非"的正确表达',opts:['〜はずがない','〜に違いない','〜わけではない','〜に越したことはない'],ans:2},{q:'「〜に従って」含义？',opts:['根据…','关于…','按照…/随着…','基于…'],ans:2},{q:'"不一定"的正确表达？',opts:['〜に違いない','〜はずがない','〜とは限らない','〜ざるを得ない'],ans:2},{q:'「実施」的读音？',opts:['じっし','じし','しっし','じつし'],ans:0},{q:'"不得不承认"正确说法？',opts:['認めるはずがない','認めるわけではない','認めざるを得ない','認めるに越したことはない'],ans:2},{q:'「提出」的意思是？',opts:['提出','交出','拿出','给出'],ans:0},{q:'「〜次第」表示？',opts:['逐渐…','一旦…就','按照…','取决于…'],ans:1},{q:'「経営」的读音？',opts:['けいえい','けえい','けいげい','けんえい'],ans:0},{q:'"关于…(正式)"用法？',opts:['〜について','〜に対して','〜に関して','〜によって'],ans:2},{q:'「見積」的意思是？',opts:['见面','估计/报价','看到','积累'],ans:1},{q:'"不管…"的正确表达？',opts:['〜を通じて','〜に基づいて','〜に関わらず','〜に従って'],ans:2},{q:'「調整」的读音？',opts:['ちゅうせい','ちょうせい','ちょうぜい','ちゅうぜい'],ans:1},{q:'"最好早点去"正确用法？',opts:['早いに越したことはない','早く行くに越したことはない','早く行ったに越したことはない','早く行けに越したことはない'],ans:1},{q:'「削減」的意思是？',opts:['削减','消除','减少','削皮'],ans:0},{q:'「確保」的读音？',opts:['かくほ','がくほ','かくほう','かくぼ'],ans:0},{q:'「〜において」含义？',opts:['在…(正式)','对于…','通过…','关于…'],ans:0},{q:'「支払」的读音？',opts:['しはらい','しばらい','しはら','しふ'],ans:0},{q:'"责任"的日语？',opts:['権利','義務','責任','負担'],ans:2}],n1:[{q:'「斟酌」的读音？',opts:['しんたく','しんしゃく','しんじゃく','しんさく'],ans:1},{q:'「顧みる」的意思是？',opts:['欺骗','回顾/反思','培养','妨碍'],ans:1},{q:'选出"不胜感谢"的表达',opts:['感謝に限りない','感謝に堪えない','感謝に及ばない','感謝に余る'],ans:1},{q:'「是正」的读音？',opts:['ぜせい','ぜしょう','せいせい','しせい'],ans:0},{q:'「踏襲」的意思是？',opts:['践踏','袭击','沿袭','追击'],ans:2},{q:'"鉴于…"正确表达？',opts:['〜に準じて','〜に即して','〜に鑑みて','〜を経て'],ans:2},{q:'「怠惰」的读音？',opts:['たいた','たいだ','たいだつ','だいた'],ans:1},{q:'"显著的"正确日语词？',opts:['甚だしい','著しい','潔い','紛らわしい'],ans:1},{q:'「飽和」的意思是？',opts:['饱和','饥饿','和平','共存'],ans:0},{q:'「破綻」的读音？',opts:['はたん','はじょう','はだん','はぜん'],ans:0},{q:'「培う」的意思是？',opts:['挖掘','培养','采摘','保护'],ans:1},{q:'"踌躇"的日语是？',opts:['刹那','猶予','躊躇','喧騒'],ans:2},{q:'「迅速」的读音？',opts:['じんそく','じそく','しんそく','じんぞく'],ans:0},{q:'"不可…/禁止…"正确？',opts:['〜べからず','〜まじき','〜がてら','〜そばから'],ans:0},{q:'「喧騒」的意思是？',opts:['安静','喧嚣','热闹','孤独'],ans:1},{q:'「還元」的读音？',opts:['かんげん','かげん','がんけん','かんけん'],ans:0},{q:'「妨げる」的意思是？',opts:['帮助','妨碍','培养','欺骗'],ans:1},{q:'「怠惰」的反义词？',opts:['迅速','勤勉','丁寧','曖昧'],ans:0},{q:'"广为流传"的日语？',opts:['波及する','還元する','踏襲する','是正する'],ans:0},{q:'「軋轢」的读音？',opts:['あつれき','あつりき','あつれつ','あつりつ'],ans:0}]};
+
+// ============ KANA ============
+function buildKana(c,r){document.getElementById('kana-grid').innerHTML=c.map((row,ri)=>row.map((k,ci)=>k?`<div class="kana-cell" onclick="speak('${k}')"><span class="jp">${k}</span><span class="rm">${r[ri][ci]}</span></div>`:'<div class="kana-cell empty"></div>').join('')).join('')}
+buildKana(HIRAGANA,HIRAGANA_ROM);
+function switchKana(t,btn){document.querySelectorAll('#kana .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');buildKana(t==='hiragana'?HIRAGANA:KATAKANA,HIRAGANA_ROM)}
+function speak(k){const u=new SpeechSynthesisUtterance(k);u.lang='ja-JP';u.rate=0.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+
+// ============ VOCAB ============
+let VOCAB_DATA={n5:[],n4:[],n3:[],n2:[],n1:[]},VOCAB_LOADED={},currentVocabLevel='n5',vocabPage=1;
+const PAGE_SIZE=50;
+
+function loadVocab(lv,cb){if(VOCAB_LOADED[lv]){if(cb)cb();return}document.getElementById('vocab-content').innerHTML='<div style="text-align:center;padding:40px;color:#999">⏳ 加载词汇中...</div>';fetch(lv+'.json').then(r=>r.json()).then(d=>{VOCAB_DATA[lv]=d;VOCAB_LOADED[lv]=true;if(cb)cb()}).catch(()=>{document.getElementById('vocab-content').innerHTML='<div style="color:#f87171;text-align:center;padding:40px">❌ 加载失败</div>'})}
+function switchVocab(lv,btn){document.querySelectorAll('#vocab .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');currentVocabLevel=lv;vocabPage=1;loadVocab(lv,()=>renderVocab(lv,1))}
+function renderVocab(lv,page){const data=VOCAB_DATA[lv]||[];const s=((document.getElementById('vocab-search')||{}).value||'').toLowerCase();let list=s?data.filter(w=>(w.jp||'').includes(s)||(w.read||'').includes(s)||(w.cn||'').includes(s)):data;const total=list.length;const totalPages=Math.ceil(total/PAGE_SIZE);const start=(page-1)*PAGE_SIZE;const items=list.slice(start,start+PAGE_SIZE);const wb=getWordBook();let html='<table class="vocab-table"><tr><th>#</th><th>日语</th><th>读音</th><th>中文</th><th>收藏</th></tr>';items.forEach((w,i)=>{const key=w.jp+'|'+w.read;const saved=wb.some(x=>x.jp===w.jp&&x.read===w.read);html+=`<tr><td>${start+i+1}</td><td class="jp">${w.jp}</td><td class="read">${w.read}</td><td>${w.cn}</td><td class="star" onclick="toggleWB('${w.jp.replace(/'/g,"\\'")}','${w.read.replace(/'/g,"\\'")}','${w.cn.replace(/'/g,"\\'")}',this)">${saved?'⭐':'☆'}</td></tr>`});html+='</table>';document.getElementById('vocab-content').innerHTML=html;
+// Pager
+let ph='';if(totalPages>1){ph+=`<button onclick="renderVocab('${lv}',1)" ${page===1?'disabled':''}>«首页</button><button onclick="renderVocab('${lv}',${page-1})" ${page===1?'disabled':''}>‹</button>`;ph+=`<span>${page} / ${totalPages} (共${total}词)</span>`;ph+=`<button onclick="renderVocab('${lv}',${page+1})" ${page>=totalPages?'disabled':''}>›</button><button onclick="renderVocab('${lv}',${totalPages})" ${page>=totalPages?'disabled':''}>末页»</button>`}document.getElementById('vocab-pager').innerHTML=ph}
+loadVocab('n5',()=>renderVocab('n5',1));
+
+// ============ WORD BOOK ============
+function getWordBook(){try{return JSON.parse(localStorage.getItem('jp_wordbook')||'[]')}catch(e){return[]}}
+function saveWordBook(wb){localStorage.setItem('jp_wordbook',JSON.stringify(wb))}
+function toggleWB(jp,read,cn,el){let wb=getWordBook();const idx=wb.findIndex(w=>w.jp===jp&&w.read===read);if(idx>=0){wb.splice(idx,1);if(el){el.classList.remove('saved');el.textContent='☆'}toast('已移除')}else{wb.push({jp,read,cn});if(el){el.classList.add('saved');el.textContent='⭐'}toast('已收藏')}saveWordBook(wb);renderWordBook(1)}
+let wbPage=1;const WB_PAGE=20;
+function renderWordBook(page){wbPage=page||1;const wb=getWordBook();document.getElementById('wb-count').textContent=wb.length;const list=document.getElementById('wordbook-list');const empty=document.getElementById('wb-empty');if(wb.length===0){list.innerHTML='';empty.style.display='block';document.getElementById('wb-pager').innerHTML='';return}empty.style.display='none';const totalPages=Math.ceil(wb.length/WB_PAGE);const start=(wbPage-1)*WB_PAGE;const items=wb.slice(start,start+WB_PAGE);list.innerHTML=`<div class="book-grid">${items.map((w,i)=>`<div class="book-item"><div><div class="b-jp">${w.jp}</div><div class="b-info">${w.read} — ${w.cn}</div></div><button class="btn btn-xs btn-out" onclick="removeWB(${start+i})">✕</button></div>`).join('')}</div>`;let ph='';if(totalPages>1){ph+=`<button onclick="renderWordBook(1)" ${wbPage===1?'disabled':''}>«</button><button onclick="renderWordBook(${wbPage-1})" ${wbPage===1?'disabled':''}>‹</button><span>${wbPage}/${totalPages}</span><button onclick="renderWordBook(${wbPage+1})" ${wbPage>=totalPages?'disabled':''}>›</button><button onclick="renderWordBook(${totalPages})" ${wbPage>=totalPages?'disabled':''}>»</button>`}document.getElementById('wb-pager').innerHTML=ph}
+function removeWB(i){const wb=getWordBook();wb.splice(i,1);saveWordBook(wb);renderWordBook(wbPage);renderVocab(currentVocabLevel,vocabPage)}
+function clearWordBook(){if(!confirm('确定清空单词本？'))return;saveWordBook([]);renderWordBook(1);renderVocab(currentVocabLevel,vocabPage)}
+function exportWordBook(){const wb=getWordBook();if(!wb.length)return toast('单词本为空');const csv='日语,读音,中文\n'+wb.map(w=>`${w.jp},${w.read},${w.cn}`).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='单词本.csv';a.click();toast('已导出')}
+
+// ============ WRONG BOOK ============
+function getWrongBook(){try{return JSON.parse(localStorage.getItem('jp_wrongbook')||'[]')}catch(e){return[]}}
+function saveWrongBook(wb){localStorage.setItem('jp_wrongbook',JSON.stringify(wb))}
+function addWrong(q,chosen,correct){const wb=getWrongBook();wb.push({q,chosen,correct,time:new Date().toLocaleString()});saveWrongBook(wb)}
+let wrongPage=1;const WRONG_PAGE=10;
+function renderWrongBook(page){wrongPage=page||1;const wb=getWrongBook();document.getElementById('wb-wrong-count').textContent=wb.length;const list=document.getElementById('wrongbook-list');const empty=document.getElementById('wb-wrong-empty');if(wb.length===0){list.innerHTML='';empty.style.display='block';document.getElementById('wb-wrong-pager').innerHTML='';return}empty.style.display='none';const totalPages=Math.ceil(wb.length/WRONG_PAGE);const start=(wrongPage-1)*WRONG_PAGE;const items=wb.slice(start,start+WRONG_PAGE);list.innerHTML=items.map((w,i)=>`<div class="wrong-item"><div class="wq">Q${start+i+1}. ${w.q}</div><div class="wa x">❌ 你的答案: ${w.chosen||'未答'}</div><div class="wa o">✅ 正确答案: ${w.correct}</div><div style="font-size:11px;color:var(--gray3);margin-top:4px">${w.time}</div></div>`).join('');let ph='';if(totalPages>1){ph+=`<button onclick="renderWrongBook(1)" ${wrongPage===1?'disabled':''}>«</button><button onclick="renderWrongBook(${wrongPage-1})" ${wrongPage===1?'disabled':''}>‹</button><span>${wrongPage}/${totalPages}</span><button onclick="renderWrongBook(${wrongPage+1})" ${wrongPage>=totalPages?'disabled':''}>›</button><button onclick="renderWrongBook(${totalPages})" ${wrongPage>=totalPages?'disabled':''}>»</button>`}document.getElementById('wb-wrong-pager').innerHTML=ph}
+function clearWrongBook(){if(!confirm('确定清空错题本？'))return;saveWrongBook([]);renderWrongBook(1)}
+function retryWrong(){const wb=getWrongBook();if(!wb.length)return toast('错题本为空');alert('请回到错题本逐题复习，每题包含正确答案。加油！')}
+
+// ============ EXAM ============
+let examTimer=null,examSeconds=0,examAnswers=[],examQuestions=[],examLevel='';
+function startExam(lv){if(localStorage.getItem('jp_unlocked')!=='true'){showPayModal();return}examLevel=lv;examAnswers=[];examQuestions=EXAM_DATA[lv].sort(()=>Math.random()-.5);document.getElementById('exam-select').style.display='none';document.getElementById('exam-result').style.display='none';document.getElementById('exam-active').style.display='block';examSeconds=20*60;updateExamTimer();if(examTimer)clearInterval(examTimer);examTimer=setInterval(()=>{examSeconds--;updateExamTimer();if(examSeconds<=0)submitExam()},1000);document.getElementById('exam-questions').innerHTML=examQuestions.map((q,i)=>`<div class="exam-question"><div class="qn">第${i+1}题</div><div class="qt">${q.q}</div><div class="exam-options">${q.opts.map((o,j)=>`<div class="exam-opt" onclick="selectOpt(${i},${j},this)">${String.fromCharCode(65+j)}. ${o}</div>`).join('')}</div></div>`).join('');window.scrollTo({top:document.getElementById('exam').offsetTop-60,behavior:'smooth'})}
+function updateExamTimer(){const m=Math.floor(examSeconds/60),s=examSeconds%60;const el=document.getElementById('exam-timer');el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(examSeconds<=60)el.classList.add('warning');else el.classList.remove('warning')}
+function selectOpt(qi,oi,el){examAnswers[qi]=oi;el.parentElement.querySelectorAll('.exam-opt').forEach(e=>e.classList.remove('selected'));el.classList.add('selected')}
+function submitExam(){if(examTimer)clearInterval(examTimer);let correct=0;examQuestions.forEach((q,i)=>{if(examAnswers[i]===q.ans)correct++;else addWrong(q.q,q.opts[examAnswers[i]]||'未答',q.opts[q.ans])});const score=Math.round(correct/examQuestions.length*100);const pass=score>=60;document.getElementById('exam-active').style.display='none';document.getElementById('exam-result').style.display='block';document.getElementById('exam-result').innerHTML=`<div class="exam-score"><div class="big ${pass?'pass':'fail'}">${score}</div><div style="font-size:20px">${pass?'🎉 合格！':'😢 不合格'}</div><div style="color:var(--gray3);margin-top:10px">${correct}/${examQuestions.length} 题正确</div><button class="btn btn-red" style="margin-top:16px" onclick="retryExam()">🔄 重考</button><button class="btn btn-out" style="margin-left:8px" onclick="switchLevel()">📋 换级别</button></div>`;renderWrongBook(1)}
+function retryExam(){document.getElementById('exam-result').style.display='none';startExam(examLevel)}
+function switchLevel(){document.getElementById('exam-result').style.display='none';document.getElementById('exam-select').style.display='block'}
+
+// ============ GRAMMAR ============
+let GRAMMAR_DATA=[],grammarLoaded=false;
+function loadGrammar(){
+  if(grammarLoaded)return;
+  fetch('grammar.json').then(r=>r.json()).then(d=>{
+    GRAMMAR_DATA=d;
+    grammarLoaded=true;
+    // Render tabs
+    const tabs=['all','N5','N4','N3','N2','N1'];
+    document.getElementById('grammar-tabs').innerHTML=tabs.map(t=>
+      `<button class="tab${t==='all'?' active':''}" onclick="renderGrammar('${t}')">${t==='all'?'全部':t}</button>`
+    ).join('');
+    renderGrammar('all');
+  });
+}
+function renderGrammar(f){
+  const list=f&&f!=='all'?GRAMMAR_DATA.filter(g=>g.lv===f):GRAMMAR_DATA;
+  document.querySelectorAll('#grammar-tabs .tab').forEach(b=>b.classList.remove('active'));
+  const af=document.querySelector(`#grammar-tabs .tab[onclick*="${f||'all'}"]`);
+  if(af)af.classList.add('active');
+  document.getElementById('grammar-list').innerHTML=list.map(g=>`
+    <div class="grammar-card">
+      <div class="ptn">${g.ptn}<span style="font-size:11px;color:#999;font-weight:400;margin-left:4px">${g.lv}</span></div>
+      <div class="mean">${g.mean}</div>
+      <div class="detail">💡 ${g.detail||''}</div>
+      <div class="ex"><span class="ex-text">例: ${g.ex}</span><button class="g-speak" onclick="gSpeak(this,'${g.ex.replace(/'/g,"\\'")}')" title="听发音">🔊</button></div>
+    </div>
+  `).join('');
+}
+// Global speak for grammar
+function gSpeak(btn,text){
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP';u.rate=0.78;u.pitch=1.05;
+  const voices=speechSynthesis.getVoices();
+  const jp=voices.find(v=>v.name.includes('Haruka')||v.name.includes('Ayumi')||v.lang==='ja-JP');
+  if(jp)u.voice=jp;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+loadGrammar();
+
+// ============ DAILY ============
+(function(){const d=DAILIES[new Date().getDate()%DAILIES.length];document.getElementById('daily-box').innerHTML=`<div class="jp-line">${d.jp}</div><div class="read-line">${d.read}</div><div class="cn-line">📖 ${d.cn}</div>`})();
+
+// ============ AI ============
+async function callDS(sys,usr,rid,bid){
+  const r=document.getElementById(rid);const b=document.getElementById(bid);
+  b.disabled=true;b.textContent='⏳...';r.innerHTML='';
+  try{const res=await fetch('/api/deepseek',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'system',content:sys},{role:'user',content:usr}]})});if(!res.ok)throw new Error('API错误 '+res.status);const d=await res.json();if(d.error)throw new Error(d.error);r.innerHTML=d.choices[0].message.content.replace(/\n/g,'<br>')}catch(e){r.innerHTML=`❌ ${e.message}`}finally{b.disabled=false;b.textContent=bid==='ai-btn'?'🔍 分析':'✍️ 批改'}
+}
+async function analyzeSentence(){const t=document.getElementById('ai-input').value.trim();if(!t){toast('请输入日语句子');return};await callDS('你是日语老师。用中文分析句子：1)整句意思 2)每个单词词性 3)语法结构。300字内。','分析: '+t,'ai-result','ai-btn')}
+async function correctSakubun(){if(localStorage.getItem('jp_unlocked')!=='true'){showPayModal();return}const t=document.getElementById('sakubun-input').value.trim();if(!t){toast('请输入作文');return};await callDS('你是日语老师。批改作文：1)语法错误改正 2)用词建议 3)1-10评分 4)总结。中文回复。','批改: '+t,'sakubun-result','sakubun-btn')}
+
+// ============ PAYWALL ============
+function showPayModal(){document.getElementById('pay-modal').classList.add('show')}
+document.getElementById('pay-modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show')});
+function activateCode(){const c=document.getElementById('activate-code').value.trim();if(c==='gyh666'||c.length>=8){localStorage.setItem('jp_unlocked','true');document.getElementById('pay-modal').classList.remove('show');toast('✅ 已解锁！')}else{toast('激活码无效')}}
+
+// ============ UTILS ============
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+document.querySelectorAll('nav a[href]').forEach(a=>a.addEventListener('click',function(){document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+
+// ============ HERO PROGRESS ============
+const TOTALS={n5:1565,n4:1565,n3:1588,n2:2931,n1:4081};
+function getProgress(lv){try{return JSON.parse(localStorage.getItem('fc_'+lv)||'{"mastered":[],"rounds":0}')}catch(e){return{mastered:[],rounds:0}}}
+function renderHeroProgress(){
+  const levels=['n5','n4','n3','n2','n1'];
+  const heroEl=document.getElementById('hero-progress');
+  const barsEl=document.getElementById('hero-bars');
+  if(!heroEl||!barsEl){setTimeout(renderHeroProgress,100);return}
+  heroEl.innerHTML=levels.map(lv=>{
+    const p=getProgress(lv);const m=(p.mastered||[]).length;const t=TOTALS[lv];const pct=Math.round(m/t*100);
+    return`<a href="flashcard.html" style="text-decoration:none;color:inherit" onclick="localStorage.setItem('fc_last_level','${lv}')"><div class="hero-card"><div class="lv">${lv.toUpperCase()}</div><div class="big-num${pct>=100?' done':''}">${m}</div><div class="sub-num">/ ${t} 词</div><div class="mini-bar"><div class="mini-fill${pct>=100?' full':''}" style="width:${pct}%"></div></div></div></a>`;
+  }).join('');
+  barsEl.innerHTML=levels.map(lv=>{
+    const p=getProgress(lv);const m=(p.mastered||[]).length;const t=TOTALS[lv];const pct=Math.round(m/t*100);
+    return `<a href="flashcard.html" style="text-decoration:none;color:inherit" onclick="localStorage.setItem('fc_last_level','${lv}')"><div class="hero-bar-row"><span class="lv-tag">${lv.toUpperCase()}</span><div class="bar-wrap"><div class="bar-fill${pct>=100?' full':''}" style="width:${pct}%"></div></div><span class="num">${m} / ${t} 词 (${pct}%)</span></div></a>`;
+  }).join('');
+}
+renderWordBook(1);renderWrongBook(1);renderHeroProgress();
+</script></body></html>

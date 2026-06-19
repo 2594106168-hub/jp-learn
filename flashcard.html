@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>背诵模式 — にほんごラボ</title>
+<style>
+:root{--red:#e60012;--red2:#ff4757;--ink:#1a1a2e;--paper:#fffef8;--gray1:#f5f5f0;--gray2:#e8e5df;--gray3:#999;--green:#16a34a;--orange:#f59e0b;--radius:16px;--font-jp:"Hiragino Mincho Pro","Yu Mincho","Noto Serif JP",serif;--font-zh:"PingFang SC","Microsoft YaHei",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-zh);background:#f0ede8;color:var(--ink);display:flex;flex-direction:column;min-height:100dvh}
+
+.bar{background:#fff;border-bottom:1px solid var(--gray2);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.bar a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:700}.bar select{padding:6px 12px;border:2px solid var(--gray2);border-radius:18px;font-size:13px;font-weight:600;background:#fff}.bar .sz{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--gray3)}.bar .sz input{width:44px;padding:5px;border:2px solid var(--gray2);border-radius:10px;text-align:center;font-size:13px;font-weight:600}
+.bar .btn-sm{padding:6px 12px;border-radius:14px;font-size:11px;font-weight:700;cursor:pointer;border:2px solid var(--gray2);background:#fff}
+
+/* overall progress */
+.op-wrap{padding:6px 14px;background:#fff;flex-shrink:0;border-bottom:1px solid var(--gray2)}
+.op-info{font-size:11px;color:var(--gray3);margin-bottom:3px;display:flex;justify-content:space-between}
+.op-bar{height:4px;background:var(--gray2);border-radius:2px;overflow:hidden}.op-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:2px;transition:.3s}
+
+/* round progress */
+.rp-wrap{padding:4px 14px;flex-shrink:0;background:var(--paper)}
+.rp-info{font-size:11px;color:var(--gray3);margin-bottom:2px;text-align:center}
+.rp-bar{height:3px;background:var(--gray2);border-radius:2px;overflow:hidden}.rp-fill{height:100%;background:var(--green);border-radius:2px;transition:.5s}
+
+/* card */
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border:3px solid var(--gray2);border-radius:20px;width:100%;max-width:440px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;position:relative;transition:border .2s,background .2s;user-select:none}
+.card.flipped{border-color:var(--red);background:#fdf7f7}
+.card .jp{font-family:var(--font-jp);font-size:46px;font-weight:900;text-align:center;line-height:1.6}
+.card .jp ruby{ruby-align:center;display:inline-block}.card .jp rt{font-size:12px;font-weight:400;color:var(--gray3);font-family:var(--font-jp)}
+.card .ex-box rt{font-size:10px}
+.card .kana{font-size:19px;color:var(--gray3);margin-top:10px}
+.card .mean{font-size:22px;color:var(--red);font-weight:700;margin-top:8px}
+.card .ex-box{margin-top:14px;background:var(--gray1);border-radius:10px;padding:14px 16px;text-align:left;width:100%}
+.card .ex-box .et{font-family:var(--font-jp);font-size:14px;color:var(--ink);line-height:1.7;margin-bottom:4px}
+.card .ex-box .er{font-size:10px;color:var(--gray3);margin-bottom:2px}
+.card .ex-box .ec{font-size:11px;color:var(--gray3)}
+.card .ex-speak{display:inline-block;margin-top:6px;font-size:10px;color:var(--red);cursor:pointer;text-decoration:underline}
+
+.card .acts{position:absolute;top:10px;right:12px;display:flex;gap:6px}
+.card .act{width:34px;height:34px;border-radius:50%;border:2px solid var(--gray2);background:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}.card .act:hover{border-color:var(--red);background:var(--red);color:#fff}
+.card .act.saved{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+.card .hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gray3);white-space:nowrap}
+
+/* bottom btns */
+.btns{display:flex;gap:20px;justify-content:center;padding:12px 20px 24px;flex-shrink:0}
+.btns button{flex:1;max-width:180px;padding:14px 0;border-radius:26px;font-size:15px;font-weight:700;cursor:pointer;border:3px solid;transition:.2s;-webkit-tap-highlight-color:transparent}
+.btn-no{border-color:#ccc;background:#fff;color:var(--gray3)}.btn-no:hover{border-color:var(--red);color:var(--red)}
+.btn-yes{border-color:var(--green);background:var(--green);color:#fff}.btn-yes:hover{background:#15803d}
+
+.done{text-align:center;padding:30px}.done h2{color:var(--green);margin:10px 0}.done .info{font-size:14px;color:var(--gray3);line-height:2;margin-bottom:14px}
+.done .lp{background:#fff;border:2px solid var(--gray2);border-radius:var(--radius);padding:16px 20px;margin:0 auto 14px;max-width:320px;text-align:left}.done .lp h4{font-size:13px;margin-bottom:4px}.done .lp .lpb{height:8px;background:var(--gray2);border-radius:4px;overflow:hidden;margin:4px 0}.done .lp .lpf{height:100%;background:linear-gradient(90deg,var(--red),var(--red2));border-radius:4px}
+.done .brow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{padding:10px 24px;border-radius:22px;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:.2s}.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}.btn-out{background:#fff;color:var(--red);border:2px solid var(--red)}.btn-out:hover{background:var(--red);color:#fff}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:22px;font-size:13px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}.toast.show{opacity:1}
+.hidden{display:none!important}
+@media(max-width:500px){.card{min-height:280px;padding:24px 16px}.card .jp{font-size:34px}.btns button{padding:12px 0;font-size:14px}}
+</style>
+</head>
+<body>
+
+<!-- top bar -->
+<div class="bar">
+  <a href="index.html">← にほんごラボ</a>
+  <select id="level" onchange="boot()">
+    <option value="n5">N5</option><option value="n4">N4</option><option value="n3">N3</option><option value="n2">N2</option><option value="n1">N1</option>
+  </select>
+  <span class="sz">每组<input type="number" id="size" value="20" min="5" max="200" onchange="boot()">词</span>
+  <button class="btn-sm" onclick="boot()">🔄 换一组</button>
+  <button class="btn-sm" onclick="showStats()">📊</button>
+</div>
+
+<!-- overall progress -->
+<div class="op-wrap">
+  <div class="op-info"><span>N5 整体进度</span><span id="op-pct">0%</span></div>
+  <div class="op-bar"><div class="op-fill" id="op-fill" style="width:0%"></div></div>
+</div>
+
+<!-- round progress -->
+<div class="rp-wrap">
+  <div class="rp-info" id="rp-info">准备中...</div>
+  <div class="rp-bar"><div class="rp-fill" id="rp-fill" style="width:0%"></div></div>
+</div>
+
+<!-- card -->
+<div class="main" id="main">
+  <div class="card" id="card" onclick="flip()" onmousedown="event.preventDefault()">
+    <div class="acts">
+      <button class="act" onclick="event.stopPropagation();speakWord()" title="发音">🔊</button>
+      <button class="act" id="savebtn" onclick="event.stopPropagation();toggleSave()" title="收藏">☆</button>
+    </div>
+    <div class="jp" id="jp">タップ</div>
+    <div class="kana" id="kana" style="display:none"></div>
+    <div class="mean" id="mean" style="display:none"></div>
+    <div class="ex-box" id="exbox" style="display:none">
+      <div class="et" id="et"></div>
+      <div class="er" id="er"></div>
+      <div class="ec" id="ec"></div>
+      <span class="ex-speak" onclick="event.stopPropagation();speakExample()">🔊 读例句</span>
+    </div>
+    <div class="hint">👆 点击翻牌 · 空格翻牌</div>
+  </div>
+</div>
+
+<!-- bottom -->
+<div class="btns" id="btns">
+  <button class="btn-no" id="btn-no" onclick="answer(false)">❌ 不认识</button>
+  <button class="btn-yes" id="btn-yes" onclick="answer(true)">✅ 认识</button>
+</div>
+
+<!-- done -->
+<div class="done hidden" id="done"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== STATE ====================
+let cards=[], queue=[], ci=-1, flipped=false, roundOver=false;
+let wordState={}, allMastered=[], level='n5', groupSize=20;
+const SPACINGS=[2,4,7,16]; // 认识第1次隔2词, 第2次隔4词, 第3次隔7词, 第4次隔16词, 第5次=掌握
+
+// ==================== STORAGE ====================
+function getProgress(lv){try{return JSON.parse(localStorage.getItem('fc_'+lv)||'{"mastered":[],"rounds":0}')}catch(e){return{mastered:[],rounds:0}}}
+function saveProgress(lv,p){localStorage.setItem('fc_'+lv,JSON.stringify(p))}
+function getWB(){try{return JSON.parse(localStorage.getItem('jp_wordbook')||'[]')}catch(e){return[]}}
+function saveWB(wb){localStorage.setItem('jp_wordbook',JSON.stringify(wb))}
+const TOTALS={n5:1565,n4:1565,n3:1588,n2:2931,n1:4081};
+
+// ==================== BOOT ====================
+async function boot(){
+  level=document.getElementById('level').value;
+  groupSize=parseInt(document.getElementById('size').value)||20;
+  cards=[];queue=[];ci=-1;flipped=false;roundOver=false;wordState={};allMastered=[];
+  document.getElementById('card').classList.remove('flipped');
+  document.getElementById('jp').textContent='⏳ 加载中...';
+  document.getElementById('kana').style.display='none';
+  document.getElementById('mean').style.display='none';
+  document.getElementById('exbox').style.display='none';
+  document.getElementById('main').classList.remove('hidden');
+  document.getElementById('btns').classList.remove('hidden');
+  document.getElementById('done').classList.add('hidden');
+  updateOverallProgress();
+  document.getElementById('rp-info').textContent='加载中...';
+  document.getElementById('rp-fill').style.width='0%';
+
+  try{
+    const r=await fetch(level+'.json');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const all=await r.json();
+    const prog=getProgress(level);
+    const masteredSet=new Set(prog.mastered||[]);
+    const pool=all.filter(w=>!masteredSet.has(w.jp+'|'+w.read));
+    const shuffled=[...pool].sort(()=>Math.random()-.5);
+    cards=shuffled.slice(0,Math.min(groupSize,shuffled.length));
+    if(cards.length===0){finish();return}
+    cards.forEach((_,i)=>{wordState[i]={correct:0,stage:0}});
+    queue=cards.map((_,i)=>i).sort(()=>Math.random()-.5);
+    ci=queue.shift();
+    showCard();
+  }catch(e){
+    document.getElementById('jp').textContent='❌ 加载失败: '+e.message;
+  }
+}
+
+// ==================== SHOW ====================
+function hasKanji(s){return /[一-鿿㐀-䶿]/.test(s);}
+function showCard(){
+  if(ci<0||ci>=cards.length){finish();return}
+  flipped=false;
+  const w=cards[ci];
+  document.getElementById('card').classList.remove('flipped');
+  // Show word — if it has kanji and the reading differs, show furigana-like hint
+  let display=w.jp;
+  if(hasKanji(w.jp)&&w.jp!==w.read){
+    // Show small kana above/beside the word
+    display=`<ruby style="ruby-align:center">${w.jp}<rt style="font-size:12px;color:var(--gray3);font-family:var(--font-jp)">${w.read}</rt></ruby>`;
+    document.getElementById('jp').innerHTML=display;
+  }else{
+    document.getElementById('jp').textContent=w.jp;
+  }
+  document.getElementById('kana').textContent=w.read;document.getElementById('kana').style.display='none';
+  document.getElementById('mean').textContent=w.cn;document.getElementById('mean').style.display='none';
+  document.getElementById('exbox').style.display='none';
+  if(w.ex&&w.ex[0]){
+    document.getElementById('et').innerHTML=hasKanji(w.ex[0].text)
+      ?`<ruby style="ruby-align:center">${w.ex[0].text}<rt style="font-size:10px;color:var(--gray3)">${w.ex[0].read||''}</rt></ruby>`
+      :w.ex[0].text;
+    document.getElementById('er').textContent=w.ex[0].read||'';
+    document.getElementById('ec').textContent=w.ex[0].cn||'';
+  }
+  updateSaveBtn();
+  updateRoundProgress();
+}
+
+// ==================== FLIP ====================
+function flip(){
+  if(roundOver||ci<0)return;
+  flipped=!flipped;
+  const card=document.getElementById('card');
+  if(flipped){
+    card.classList.add('flipped');
+    document.getElementById('kana').style.display='';
+    document.getElementById('mean').style.display='';
+    const w=cards[ci];
+    if(w.ex&&w.ex[0])document.getElementById('exbox').style.display='';
+    // auto pronounce
+    speakWord();
+  }else{
+    card.classList.remove('flipped');
+    document.getElementById('kana').style.display='none';
+    document.getElementById('mean').style.display='none';
+    document.getElementById('exbox').style.display='none';
+  }
+}
+
+// ==================== ANSWER ====================
+function answer(known){
+  if(roundOver||ci<0)return;
+  // Flip if not flipped — and let user read before moving on
+  if(!flipped)flip();
+  const st=wordState[ci];
+  // Let user read — delay 1.5s known, 2.5s unknown
+  const delay=known?1500:2500;
+  setTimeout(()=>{
+    if(known){
+      st.correct++;st.stage++;
+      if(st.stage>=5){allMastered.push(ci)}else{
+        const afterIdx=SPACINGS[Math.min(st.stage-1,SPACINGS.length-1)];
+        const insertAt=Math.min(afterIdx,queue.length);
+        queue.splice(insertAt,0,ci);
+      }
+    }else{
+      st.correct=0;st.stage=Math.max(0,st.stage-1);
+      queue.push(ci);
+    }
+    nextCard();
+  },delay);
+}
+
+function nextCard(){
+  if(queue.length===0){finish();return}
+  ci=queue.shift();
+  showCard();
+}
+
+// ==================== FINISH ====================
+function finish(){
+  roundOver=true;
+  document.getElementById('main').classList.add('hidden');
+  document.getElementById('btns').classList.add('hidden');
+
+  // save progress
+  const prog=getProgress(level);
+  const curMastered=new Set(prog.mastered||[]);
+  allMastered.forEach(i=>curMastered.add(cards[i].jp+'|'+cards[i].read));
+  prog.mastered=[...curMastered];
+  prog.rounds=(prog.rounds||0)+1;
+  saveProgress(level,prog);
+
+  const totalMastered=prog.mastered.length;
+  const total=TOTALS[level];
+  const pct=Math.round(totalMastered/total*100);
+  const doneEl=document.getElementById('done');
+  doneEl.classList.remove('hidden');
+  doneEl.innerHTML=`
+    <div class="done">
+      <div style="font-size:48px">${allMastered.length>0?'🎉':'💪'}</div>
+      <h2>本轮完成</h2>
+      <div class="info">本轮掌握 <b style="color:var(--green)">${allMastered.length}</b> / ${cards.length} 词</div>
+      <div class="lp"><h4>📊 ${level.toUpperCase()} 整体进度</h4><div class="lpb"><div class="lpf" style="width:${pct}%"></div></div><div style="font-size:12px;color:var(--gray3);margin-top:2px">${totalMastered} / ${total} 词 (${pct}%) · ${prog.rounds} 轮</div></div>
+      <div class="brow"><button class="btn btn-red" onclick="boot()">🔄 再来一组</button><button class="btn btn-out" onclick="location.href='index.html'">📚 返回主页</button></div>
+    </div>
+  `;
+  updateOverallProgress();
+}
+
+function showStats(){
+  const lv=document.getElementById('level').value;
+  const prog=getProgress(lv);
+  const total=TOTALS[lv];
+  const mastered=(prog.mastered||[]).length;
+  const pct=Math.round(mastered/total*100);
+  document.getElementById('main').classList.add('hidden');
+  document.getElementById('btns').classList.add('hidden');
+  const doneEl=document.getElementById('done');
+  doneEl.classList.remove('hidden');
+  doneEl.innerHTML=`
+    <div class="done">
+      <div style="font-size:48px">📊</div>
+      <h2>${lv.toUpperCase()} 学习统计</h2>
+      <div class="info">已掌握 <b style="color:var(--green)">${mastered}</b> / ${total} 词 (${pct}%)</div>
+      <div class="lp"><h4>掌握进度</h4><div class="lpb"><div class="lpf" style="width:${pct}%"></div></div><div style="font-size:12px;color:var(--gray3);margin-top:2px">${pct}%</div></div>
+      <div class="brow">
+        <button class="btn btn-red" onclick="boot()">🔄 继续背</button>
+        <button class="btn btn-out" onclick="resetProgress()">🗑 重置进度</button>
+        <button class="btn btn-out" onclick="closeStats()">✕</button>
+      </div>
+    </div>
+  `;
+}
+
+function closeStats(){
+  document.getElementById('done').classList.add('hidden');
+  if(roundOver){boot()}else{
+    document.getElementById('main').classList.remove('hidden');
+    document.getElementById('btns').classList.remove('hidden');
+  }
+}
+
+function resetProgress(){
+  if(!confirm('确定重置 '+level.toUpperCase()+' 全部背诵进度？'))return;
+  saveProgress(level,{mastered:[],rounds:0});
+  closeStats();
+  toast('进度已重置');
+  updateOverallProgress();
+}
+
+// ==================== UI ====================
+function updateSaveBtn(){
+  if(ci<0)return;
+  const w=cards[ci];const btn=document.getElementById('savebtn');
+  if(getWB().some(x=>x.jp===w.jp&&x.read===w.read)){btn.classList.add('saved');btn.textContent='⭐'}else{btn.classList.remove('saved');btn.textContent='☆'}
+}
+function toggleSave(){
+  if(ci<0)return;
+  const w=cards[ci];let wb=getWB();const ix=wb.findIndex(x=>x.jp===w.jp&&x.read===w.read);
+  if(ix>=0){wb.splice(ix,1);toast('已移除')}else{wb.push({jp:w.jp,read:w.read,cn:w.cn});toast('已收藏')}
+  saveWB(wb);updateSaveBtn();
+}
+function updateRoundProgress(){
+  const doneCnt=Object.values(wordState).filter(s=>s.stage>=5).length;
+  document.getElementById('rp-fill').style.width=(cards.length>0?doneCnt/cards.length*100:0)+'%';
+  document.getElementById('rp-info').textContent='第 '+(Object.values(wordState).reduce((s,st)=>s+st.correct,0))+0+' 次正确 · 掌握 '+doneCnt+'/'+cards.length;
+}
+function updateOverallProgress(){
+  const lv=document.getElementById('level').value;
+  const prog=getProgress(lv);
+  const total=TOTALS[lv];
+  const mastered=(prog.mastered||[]).length;
+  const pct=Math.round(mastered/total*100);
+  document.getElementById('op-fill').style.width=pct+'%';
+  document.getElementById('op-pct').textContent=mastered+'/'+total+' ('+pct+'%)';
+  document.querySelector('.op-info span:first-child').textContent=lv.toUpperCase()+' 整体进度';
+}
+
+// ==================== TTS ====================
+let bestVoices=[]; // prefer Japanese voices
+function initVoice(){
+  const voices=speechSynthesis.getVoices();
+  // Microsoft Haruka/Ayumi/Ichiro > Google Japanese > any ja-JP
+  const msJp=voices.filter(v=>v.name.includes('Haruka')||v.name.includes('Ayumi')||v.name.includes('Ichiro'));
+  const googleJp=voices.filter(v=>v.lang==='ja-JP'||v.lang.includes('ja'));
+  bestVoices=[...msJp,...googleJp];
+  if(!bestVoices.length)bestVoices=voices.filter(v=>v.lang.includes('ja'));
+}
+speechSynthesis.onvoiceschanged=initVoice;
+initVoice();
+
+function speak(text, opts={}){
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP';
+  u.rate=opts.rate||0.82;
+  u.pitch=opts.pitch||1.05;
+  u.volume=1;
+  // Pick best available voice
+  if(bestVoices.length>0)u.voice=bestVoices[0];
+  // Preload optimization
+  speechSynthesis.speak(u);
+}
+function speakWord(){if(ci>=0)speak(cards[ci].jp,{rate:0.8,pitch:1.05});}
+function speakExample(){if(ci>=0&&cards[ci].ex&&cards[ci].ex[0])speak(cards[ci].ex[0].text,{rate:0.75,pitch:1.02});}
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1500)}
+
+// Keyboard
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.code==='Space'){e.preventDefault();flip();return}
+  if(e.key==='ArrowRight'){e.preventDefault();answer(true);return}
+  if(e.key==='ArrowLeft'){e.preventDefault();answer(false);return}
+  if(e.key==='ArrowUp'){e.preventDefault();speakWord();return}
+});
+
+// ==================== BOOT ====================
+// Restore last level
+(function(){
+  const lastLv=localStorage.getItem('fc_last_level');
+  if(lastLv){document.getElementById('level').value=lastLv}
+  boot();
+})();
+</script>
+</body>
+</html>
